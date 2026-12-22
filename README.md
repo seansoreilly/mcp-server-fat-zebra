@@ -1,6 +1,6 @@
 # MCP Fat Zebra Integration
 
-This project provides a Mission Control Protocol (MCP) integration for Fat Zebra payment processing, implemented as a TypeScript/Node.js service.
+This project provides a Model Context Protocol (MCP) integration for Fat Zebra payment processing, implemented as a TypeScript/Node.js service.
 
 ## Project Overview
 
@@ -36,12 +36,8 @@ npm install
 │   ├── utils/               # Utility functions
 │   ├── types/               # TypeScript type definitions
 │   └── resources/           # MCP resources (e.g., documentation)
-├── docs/                    # Markdown documentation
-├── dist/                    # Compiled TypeScript output
-├── tests/                   # Test files
-├── logs/                    # Application logs
-├── fixes/                   # Hotfixes and patches
-└── testing/                 # Additional test resources
+├── dist/                    # Compiled TypeScript output (created by `npm run build`)
+└── logs/                    # Application logs (created at runtime)
 ```
 
 ## Development
@@ -62,11 +58,13 @@ npm run start:win  # Windows-specific start script
 
 ## Testing
 
-The project includes Jest tests for the TypeScript components:
+Jest is configured (`jest.config.js`) and runs with:
 
 ```bash
 npm test
 ```
+
+There are no test files in the repository yet.
 
 ## Fat Zebra Integration Features
 
@@ -83,16 +81,15 @@ The MCP server provides tools for various Fat Zebra API operations:
 
 ## Environment Configuration
 
-Create a `.env` file with the following variables:
+Set these environment variables for the server process (for example in your MCP client's server configuration). The server does not load a `.env` file.
 
 ```
 FAT_ZEBRA_API_URL=https://gateway.pmnts-sandbox.io/v1.0
-FAT_ZEBRA_API_KEY=your_api_key_here
-FAT_ZEBRA_MERCHANT_ID=your_merchant_id
 FAT_ZEBRA_USERNAME=your_username
 FAT_ZEBRA_TOKEN=your_token
-NODE_ENV=development
 ```
+
+Optional: `LOG_LEVEL`, and `DISABLE_LOGGING=true` to turn off the log file.
 
 ## Troubleshooting
 
@@ -110,16 +107,3 @@ If you encounter path resolution issues on Windows, use the Windows-specific sta
 npm run start:win
 ```
 
-## Documentation
-
-See the `docs` directory for detailed documentation on:
-
-- API endpoints
-- Testing procedures
-- Security considerations
-- Payment workflows
-- Webhooks configuration
-
-## License
-
-See the LICENSE file for details.
